@@ -11,13 +11,13 @@
 - No development server is running, and the site has not been published to Vercel.
 - Git for Windows 2.56.1 and GitHub Desktop 3.7.1 are installed in the current Windows user profile; open a new terminal for the updated PATH.
 - This workspace is initialized as a local Git repository on `main`, with `origin` set to the GitHub repository.
-- Project files are still uncommitted and have not been pushed. `.env.local` is ignored by Git.
+- Project files are committed locally in `245336a` on top of the remote's initial commit; the branch has not been pushed. `.env.local` is ignored by Git.
 
 ## GitHub and Vercel status
 
 - GitHub repository: https://github.com/MimiNguyen12/Portfolio
 - The public repository currently contains only `README.md` and `LICENSE`; the starter app has not been pushed.
-- The local project is connected to that remote, but its history has not yet been reconciled with the repository's existing initial commit.
+- The local `main` branch is based on `origin/main`, with the portfolio commit one commit ahead.
 - After pushing the app files, confirm the Vercel project's Git integration points to this repository and its production branch. A push to that branch should trigger deployment.
 - The current landing page does not use Supabase at runtime. Do not add `.env.local` to Git; `.gitignore` excludes it. Add only the public Supabase URL and publishable key to Vercel if/when Supabase features are implemented.
 
@@ -26,7 +26,7 @@
 1. Open a new VS Code terminal and confirm `git --version`, `node --version`, and `npm --version` work. Git and Node.js are installed in the current Windows user profile.
 2. Personalize the starter content below in `src/app/page.tsx`. Update the page title and description in `src/app/layout.tsx`.
 3. If you have not installed packages on this machine, run `npm install`. The project has already passed lint, typecheck, and production build checks.
-4. The workspace has been initialized locally. Before publishing, reconcile the local `main` history with the remote's existing initial commit; do not force-push over the remote.
+4. The local `main` history includes the remote's initial commit and the portfolio commit `245336a`; do not force-push over the remote.
 5. Confirm the Git integration in Vercel and check the deployment logs after the repository is updated.
 6. Add a custom domain in Vercel when ready, then follow its DNS instructions.
 
