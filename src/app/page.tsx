@@ -1,69 +1,95 @@
-export default function Home() {
+import SiteNav from "@/app/components/site-nav";
+import PortfolioGrid from "@/app/components/portfolio-grid";
+import DataError from "@/app/components/data-error";
+import { createClient } from "@/lib/supabase/server";
+
+export default async function Home() {
+  const supabase = await createClient();
+  const { data: entries, error } = await supabase
+    .from("portfolio_entries")
+    .select("*")
+    .eq("section", "architecture")
+    .eq("is_published", true)
+    .order("display_order")
+    .order("created_at", { ascending: false });
+
   return (
     <main className="page-shell">
-      <nav className="site-nav" aria-label="Main navigation">
-        <a className="wordmark" href="#home">
-          Your Name
-        </a>
-        <div className="nav-links">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
+      <SiteNav />
 
       <section className="hero" id="home">
-        <p className="eyebrow">Portfolio / 2026</p>
+        <p className="eyebrow">Phuong Mai Nguyen · Portfolio</p>
         <h1>
-          Thoughtful digital
+          Designing for
           <br />
-          experiences, <span>made with care.</span>
+          <span>how a space feels.</span>
         </h1>
         <p className="hero-copy">
-          I&apos;m a designer and developer building useful, welcoming experiences for the web.
-          This is a space for selected work, ideas, and the details behind them.
+          I&apos;m Mimi, a future architect exploring the relationship between
+          light, material, and everyday life. This is a growing collection of
+          studies, ideas, and the moments that inspire them.
         </p>
-        <a className="text-link" href="#work">
-          Explore selected work <span aria-hidden="true">↘</span>
+        <a className="text-link" href="#architecture">
+          Explore my architecture work <span aria-hidden="true">↘</span>
         </a>
       </section>
 
-      <section className="work-section" id="work">
+      <section className="work-section" id="architecture">
         <div className="section-heading">
-          <p className="eyebrow">A few highlights</p>
-          <h2>Selected work</h2>
+          <p className="eyebrow">Future career · Architecture</p>
+          <h2>Space, form &amp; feeling</h2>
+          <p className="section-intro">
+            Concept work, sketchbook explorations, and works in progress as I
+            develop my architectural practice.
+          </p>
         </div>
-        <div className="project-grid">
-          <article className="project-card project-card-lilac">
-            <p className="project-number">01 / Product</p>
-            <h3>Project title</h3>
-            <p>A short description of the challenge, approach, and impact.</p>
-          </article>
-          <article className="project-card project-card-peach">
-            <p className="project-number">02 / Experience</p>
-            <h3>Another project</h3>
-            <p>A short description of the challenge, approach, and impact.</p>
-          </article>
-        </div>
+        {error ? (
+          <DataError section="Architecture work" />
+        ) : (
+          <PortfolioGrid
+            emptyMessage="New studies and projects will appear here soon."
+            entries={entries ?? []}
+          />
+        )}
       </section>
 
-      <section className="about-section" id="about">
-        <p className="eyebrow">A little about me</p>
-        <h2>Curious by nature.<br />Practical by design.</h2>
+      <section className="about-section" id="philosophy">
+        <p className="eyebrow">A design philosophy in progress</p>
+        <h2>
+          Start with people.
+          <br />
+          Stay curious about place.
+        </h2>
         <p>
-          Add a few lines about your background, what you care about, and the kinds of problems
-          you enjoy solving.
+          I&apos;m interested in spaces that feel considered without feeling
+          distant: shaped by how people move, gather, pause, and experience
+          light. This portfolio is where I&apos;ll share the questions,
+          iterations, and details behind that exploration.
         </p>
+      </section>
+
+      <section className="journal-preview" id="about">
+        <div>
+          <p className="eyebrow">Outside the studio</p>
+          <h2>A journal for everyday inspiration.</h2>
+          <p>
+            Small observations, creative hobbies, and things I&apos;m learning
+            along the way.
+          </p>
+        </div>
+        <a className="text-link" href="/journal">
+          Read the journal <span aria-hidden="true">↗</span>
+        </a>
       </section>
 
       <footer className="site-footer" id="contact">
         <div>
-          <p className="eyebrow">Have a project in mind?</p>
-          <a className="footer-email" href="mailto:hello@example.com">
-            Let&apos;s talk
+          <p className="eyebrow">Stay a little</p>
+          <a className="footer-email" href="/community">
+            Leave a note <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <p>© {new Date().getFullYear()} Your Name</p>
+        <p>© {new Date().getFullYear()} Phuong Mai Nguyen</p>
       </footer>
     </main>
   );

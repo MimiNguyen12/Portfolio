@@ -13,6 +13,13 @@ function getSupabaseConfig() {
   return { url, publishableKey };
 }
 
+export function isSupabaseConfigured() {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  );
+}
+
 export function createClient() {
   const { url, publishableKey } = getSupabaseConfig();
   return createBrowserClient(url, publishableKey);

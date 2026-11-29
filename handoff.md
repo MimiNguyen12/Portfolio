@@ -1,57 +1,46 @@
-# Handoff
+# Project handoff
 
-## Current state
+## Status
 
-- Added a Next.js App Router starter page with responsive global styles.
-- Added a Supabase browser client helper.
-- Added `.env.example` and an ignored `.env.local` placeholder for local Supabase credentials.
-- Recommended Supabase Auth as the login provider; email sign-in is a simple starting point, with Google or GitHub OAuth as optional additions.
-- Installed Node.js LTS and project dependencies; `package-lock.json` is present.
-- Updated to Next.js 16.4.6 and its matching ESLint config; lint, typecheck, production build, and `npm audit` pass.
-- No development server is running, and the site has not been published to Vercel.
-- Git for Windows 2.56.1 and GitHub Desktop 3.7.1 are installed in the current Windows user profile; open a new terminal for the updated PATH.
-- This workspace is initialized as a local Git repository on `main`, with `origin` set to the GitHub repository.
-- Project files are committed locally in `245336a` on top of the remote's initial commit; the branch has not been pushed. `.env.local` is ignored by Git.
+- Portfolio starter is pushed to [MimiNguyen12/Portfolio](https://github.com/MimiNguyen12/Portfolio) on `main`.
+- The owner reports that Vercel has deployed the website at https://portfolio-mimi-575a1.vercel.app/.
+- Local `main` is synchronized with `origin/main`.
+- `.env.local` is excluded by `.gitignore`; no credentials should be committed.
+- Lint, TypeScript checks, production build, and `npm audit` passed after the Next.js update.
 
-## GitHub and Vercel status
+## Stack and implementation
 
-- GitHub repository: https://github.com/MimiNguyen12/Portfolio
-- The public repository currently contains only `README.md` and `LICENSE`; the starter app has not been pushed.
-- The local `main` branch is based on `origin/main`, with the portfolio commit one commit ahead.
-- After pushing the app files, confirm the Vercel project's Git integration points to this repository and its production branch. A push to that branch should trigger deployment.
-- The current landing page does not use Supabase at runtime. Do not add `.env.local` to Git; `.gitignore` excludes it. Add only the public Supabase URL and publishable key to Vercel if/when Supabase features are implemented.
+- Next.js 16 App Router, React, and TypeScript.
+- Responsive starter landing page in `src/app/page.tsx`, with global styling in `src/app/globals.css`.
+- Page metadata in `src/app/layout.tsx`.
+- Supabase SSR browser and cookie-aware server clients in `src/lib/supabase/client.ts` and `src/lib/supabase/server.ts`.
+- Optional Google sign-in is implemented at `/login`; the OAuth callback exchanges the code for a cookie-backed session. The portfolio remains public.
+- The architecture gallery, journal, community, guestbook, private Realtime chat, games, and admin CMS are implemented.
+- `supabase/migrations/20261129000000_portfolio.sql` creates the content tables, strict RLS policies, public image bucket, and chat Realtime publication.
+- The Google provider and redirect URLs must be configured in Supabase and Google Cloud Console, and the migration applied, before the full-stack features will work. See the README for setup steps.
 
-## Launch checklist
+## Next steps
 
-1. Open a new VS Code terminal and confirm `git --version`, `node --version`, and `npm --version` work. Git and Node.js are installed in the current Windows user profile.
-2. Personalize the starter content below in `src/app/page.tsx`. Update the page title and description in `src/app/layout.tsx`.
-3. If you have not installed packages on this machine, run `npm install`. The project has already passed lint, typecheck, and production build checks.
-4. The local `main` history includes the remote's initial commit and the portfolio commit `245336a`; do not force-push over the remote.
-5. Confirm the Git integration in Vercel and check the deployment logs after the repository is updated.
-6. Add a custom domain in Vercel when ready, then follow its DNS instructions.
+1. Replace the sample name, headline, biography, project cards, and email address in `src/app/page.tsx`.
+2. Update the title and description in `src/app/layout.tsx`.
+3. Apply the Supabase migration, configure Google OAuth, and add the designated Google account to `site_admins` following the README.
+4. Test Google sign-in, content publishing, guestbook moderation, and private real-time chat on the deployed site.
+5. Confirm the latest `main` deployment is Ready after each push.
+6. Keep `.env.local` out of Git and never expose a service-role key. Public data access and authenticated actions are enforced through RLS.
 
-If you enable Supabase Auth, add the production URL and callback URLs to the Supabase Auth URL configuration. Use Supabase Auth; email sign-in is a simple start, and Google/GitHub OAuth can be added later.
-
-## Content templates
-
-Replace the sample copy and contact details in `src/app/page.tsx` when ready. Use these prompts as a starting point:
+## Content prompts
 
 - **Headline:** “I’m a [role] creating [kind of work] for [audience].”
-- **Introduction:** “I help [people/teams] achieve [outcome] through [skills or approach]. I’m especially interested in [topic or industry].”
-- **About:** “I’m a [role] based in [location]. My experience includes [strengths]. I care about [values/interests], and I’m currently [what you’re seeking or exploring].”
-- **Project card:** “For [client/team/context], I worked on [challenge]. I contributed [your role and actions], resulting in [outcome or learning].”
-- **Contact prompt:** “Have a [project/opportunity] in mind? Reach me at [email].”
+- **Introduction:** “I help [people/teams] achieve [outcome] through [skills or approach].”
+- **About:** “I’m a [role] based in [location]. I care about [values/interests] and enjoy solving [kind of problem].”
+- **Project:** “For [client/team/context], I worked on [challenge]. I contributed [your role/actions], resulting in [outcome or learning].”
+- **Contact:** “Have a [project/opportunity] in mind? Reach me at [email].”
 
-For each project, aim to include the context, your specific contribution, and a result. Replace `hello@example.com`, `Your Name`, and the example project titles before publishing.
+## Useful commands
 
-## Later enhancements
-
-- Decide whether sign-in is needed for portfolio visitors, or only for a private owner/admin area.
-- If auth is needed, configure Supabase Auth and implement the chosen sign-in flow, session handling, and redirect URLs.
-- Create database tables and Row Level Security policies only for the data the site needs.
-- Replace project placeholders with real work and add project-detail pages as needed.
-
-## Environment keys
-
-- `NEXT_PUBLIC_SUPABASE_URL`: Supabase project URL.
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: Supabase publishable key; safe to expose only when paired with appropriate database policies.
+```bash
+npm run dev
+npm run lint
+npm run typecheck
+npm run build
+```
