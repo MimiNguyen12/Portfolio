@@ -52,17 +52,17 @@ export default async function CommunityPage() {
     <main className="page-shell">
       <SiteNav />
       <section className="page-intro">
-        <p className="eyebrow">Paper games · Social hub</p>
-        <h1>A place to <span>say hello.</span></h1>
+        <p className="eyebrow">03 / The studio · Community</p>
+        <h1>An open table for <span>ideas.</span></h1>
         <p className="hero-copy">
-          Leave a public note, start a private conversation, or head over to the
-          games table.
+          Follow the latest studio notes, leave a thoughtful hello, or start a
+          private conversation about the places and details that inspire you.
         </p>
       </section>
       <section className="social-announcements">
         <div className="section-heading">
-          <p className="eyebrow">From the studio</p>
-          <h2>Small updates &amp; announcements</h2>
+          <p className="eyebrow">03 / Studio updates</p>
+          <h2>Questions, notes &amp; announcements</h2>
         </div>
         {socialEntriesResult.error ? (
           <DataError section="Studio updates" />

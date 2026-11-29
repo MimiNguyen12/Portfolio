@@ -1,3 +1,4 @@
+import Image from "next/image";
 import SiteNav from "@/app/components/site-nav";
 import PortfolioGrid from "@/app/components/portfolio-grid";
 import DataError from "@/app/components/data-error";
@@ -18,29 +19,56 @@ export default async function Home() {
       <SiteNav />
 
       <section className="hero" id="home">
-        <p className="eyebrow">Phuong Mai Nguyen · Portfolio</p>
-        <h1>
-          Designing for
-          <br />
-          <span>how a space feels.</span>
-        </h1>
-        <p className="hero-copy">
-          I&apos;m Mimi, a future architect exploring the relationship between
-          light, material, and everyday life. This is a growing collection of
-          studies, ideas, and the moments that inspire them.
-        </p>
-        <a className="text-link" href="#architecture">
-          Explore my architecture work <span aria-hidden="true">↘</span>
-        </a>
+        <div className="hero-copy-block">
+          <p className="eyebrow">Phuong Mai Nguyen · Architecture notebook</p>
+          <h1>
+            Spaces shaped
+            <br />
+            by <span>light &amp; life.</span>
+          </h1>
+          <p className="hero-copy">
+            I&apos;m Mimi, a future architect drawn to the way light, material,
+            and everyday rituals give a place its character. This notebook
+            gathers reference studies, questions, and details worth noticing.
+          </p>
+          <a className="text-link" href="#architecture">
+            Explore the studies <span aria-hidden="true">↘</span>
+          </a>
+        </div>
+        <figure className="hero-visual">
+          <Image
+            alt="People moving through the bright concrete and glass hall of Rotterdam Centraal"
+            className="hero-image"
+            height={1202}
+            priority
+            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/2024_-_photo_of_the_interior_architecture_design_of_the_concrete_hall_of_station_Rotterdam_Centraal_with_people_waiting_-_street_photography_in_free_images_and_high_resolutions%2C_Dutch_photographer_Fons_Heijnsbroek%2C_The_Netherlands.tif/lossy-page1-1920px-thumbnail.tif.jpg"
+            unoptimized
+            width={1600}
+          />
+          <figcaption className="hero-caption">
+            <span>Field note 01 · Public space</span>
+            <a
+              href="https://commons.wikimedia.org/wiki/Special:Redirect/page/164559906"
+              rel="noreferrer"
+              target="_blank"
+            >
+              Photo: Fons Heijnsbroek · CC0
+            </a>
+          </figcaption>
+        </figure>
       </section>
 
       <section className="work-section" id="architecture">
         <div className="section-heading">
-          <p className="eyebrow">Future career · Architecture</p>
-          <h2>Space, form &amp; feeling</h2>
+          <p className="eyebrow">01 / Future career · Architecture</p>
+          <h2>Light, material &amp; everyday life</h2>
           <p className="section-intro">
-            Concept work, sketchbook explorations, and works in progress as I
-            develop my architectural practice.
+            Reference studies on the details that make a place feel generous,
+            grounded, and unmistakably connected to its setting.
+          </p>
+          <p className="section-note">
+            Reference photographs are credited; these studies are not built
+            projects by Mimi.
           </p>
         </div>
         {error ? (
@@ -63,18 +91,18 @@ export default async function Home() {
         <p>
           I&apos;m interested in spaces that feel considered without feeling
           distant: shaped by how people move, gather, pause, and experience
-          light. This portfolio is where I&apos;ll share the questions,
-          iterations, and details behind that exploration.
+          light. The best starting point is often a small observation about
+          comfort, craft, or the way a room meets the street.
         </p>
       </section>
 
       <section className="journal-preview" id="about">
         <div>
-          <p className="eyebrow">Outside the studio</p>
-          <h2>A journal for everyday inspiration.</h2>
+          <p className="eyebrow">02 / Outside the studio</p>
+          <h2>A field journal for everyday inspiration.</h2>
           <p>
-            Small observations, creative hobbies, and things I&apos;m learning
-            along the way.
+            Sketchbook prompts, creative rituals, and small observations that
+            help me see familiar places differently.
           </p>
         </div>
         <a className="text-link" href="/journal">

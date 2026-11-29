@@ -20,6 +20,8 @@ const newEntry: EntryDraft = {
   summary: "",
   body: "",
   image_url: null,
+  image_credit: null,
+  image_source_url: null,
   display_order: 0,
   is_published: false,
 };
@@ -73,6 +75,8 @@ export default function ContentManager({
       summary: entry.summary,
       body: entry.body,
       image_url: entry.image_url,
+      image_credit: entry.image_credit,
+      image_source_url: entry.image_source_url,
       display_order: entry.display_order,
       is_published: entry.is_published,
     });
@@ -320,6 +324,36 @@ export default function ContentManager({
               value={draft.image_url ?? ""}
             />
           </label>
+          <div className="form-grid">
+            <label>
+              Photo credit
+              <input
+                maxLength={180}
+                onChange={(event) =>
+                  setDraft((current) => ({
+                    ...current,
+                    image_credit: event.target.value || null,
+                  }))
+                }
+                placeholder="Photographer · license"
+                value={draft.image_credit ?? ""}
+              />
+            </label>
+            <label>
+              Photo source page
+              <input
+                onChange={(event) =>
+                  setDraft((current) => ({
+                    ...current,
+                    image_source_url: event.target.value || null,
+                  }))
+                }
+                placeholder="https://…"
+                type="url"
+                value={draft.image_source_url ?? ""}
+              />
+            </label>
+          </div>
           <div className="form-grid">
             <label>
               Display order

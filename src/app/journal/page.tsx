@@ -16,21 +16,20 @@ export default async function JournalPage() {
     <main className="page-shell">
       <SiteNav />
       <section className="page-intro">
-        <p className="eyebrow">Personal life · Notes &amp; inspirations</p>
-        <h1>A little more <span>everyday.</span></h1>
+        <p className="eyebrow">02 / Personal · Field notes</p>
+        <h1>Everyday life, <span>closely observed.</span></h1>
         <p className="hero-copy">
-          A journal for creative hobbies, daily discoveries, and the things that
-          keep me curious beyond architecture.
+          Sketchbook prompts, creative rituals, and small details from the
+          built world that keep me curious beyond the studio.
         </p>
       </section>
       <section className="journal-about">
-        <p className="eyebrow">About Mimi</p>
-        <h2>Phuong Mai Nguyen, learning to see the everyday differently.</h2>
+        <p className="eyebrow">Practice looking</p>
+        <h2>Good design starts with noticing what is already there.</h2>
         <p>
-          Architecture is one part of my story. This page is for the creative
-          interests, daily rituals, and small discoveries that shape how I see
-          the world. I&apos;ll add more about the things I love as this journal
-          grows.
+          This journal collects prompts for looking closer: the rhythm of a
+          facade, the grain of a material, the way a familiar route changes
+          with the light. The images are credited references, not my own work.
         </p>
       </section>
       <section className="work-section">

@@ -28,6 +28,21 @@ export default function PortfolioGrid({
               width={720}
             />
           )}
+          {entry.image_credit && (
+            <p className="portfolio-image-credit">
+              {entry.image_source_url ? (
+                <a
+                  href={entry.image_source_url}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  {entry.image_credit} <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                entry.image_credit
+              )}
+            </p>
+          )}
           <div className="portfolio-card-copy">
             <div className="portfolio-card-meta">
               <span>{entry.entry_type}</span>

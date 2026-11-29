@@ -26,7 +26,7 @@ npx supabase link --project-ref khqdtcgzvonjhusxgygo
 npx supabase db push
 ```
 
-`supabase login` requires a Supabase personal access token; enter it only at the CLI prompt and never commit or share it. Linking may also prompt for the project's database password. The migration creates the content, admin, guestbook, and chat tables; configures Row Level Security; creates the public image bucket; and adds chat to the Realtime publication. Alternatively, you can run `supabase/migrations/20261129000000_portfolio.sql` in Supabase Dashboard → SQL Editor.
+`supabase login` requires a Supabase personal access token; enter it only at the CLI prompt and never commit or share it. Linking may also prompt for the project's database password. The migrations create the content, admin, guestbook, and chat tables; configure Row Level Security; create the public image bucket; add chat to the Realtime publication; and seed credited architecture, journal, and studio reference posts. The sample photographs come from Wikimedia Commons under CC0 or Creative Commons licenses, with credits and source links displayed on the cards. The architectural studies are references, not projects built by Mimi. Alternatively, run the migration files in `supabase/migrations/` through Supabase Dashboard → SQL Editor.
 
 1. In Supabase Dashboard → Authentication → Providers → Google, enable Google and add the OAuth client ID and secret from Google Cloud Console.
 2. In Google Cloud Console, add the Supabase project's OAuth callback URL shown by the Supabase Google provider settings as an authorized redirect URI.

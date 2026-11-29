@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Phuong Mai Nguyen | Architecture & Personal Portfolio",
+  title: "Phuong Mai Nguyen | Architecture Notebook",
   description:
-    "Architecture studies, personal notes, and small games by Phuong Mai Nguyen.",
+    "Architecture reference studies, field notes, and studio updates by Phuong Mai Nguyen.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

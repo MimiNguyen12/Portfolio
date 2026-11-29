@@ -6,11 +6,11 @@ export default function GamesPage() {
     <main className="page-shell">
       <SiteNav />
       <section className="page-intro">
-        <p className="eyebrow">Paper games · Take a break</p>
-        <h1>The little <span>game room.</span></h1>
+        <p className="eyebrow">04 / Between studies · Play</p>
+        <h1>A small space <span>to play.</span></h1>
         <p className="hero-copy">
-          A few familiar games for a small pause. Pick a square, make a move,
-          and play another round if you like.
+          A short pause between sketches and studies: familiar paper-and-pencil
+          games, ready for a friendly rematch.
         </p>
       </section>
       <GameArcade />

@@ -83,7 +83,7 @@ export default function SiteNav() {
   return (
     <nav className="site-nav" aria-label="Main navigation">
       <Link className="wordmark" href="/">
-        Phuong Mai Nguyen
+        Phuong Mai Nguyen <span>· Architecture notebook</span>
       </Link>
       <div className="nav-actions">
         <div className="nav-links">

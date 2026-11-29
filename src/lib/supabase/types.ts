@@ -18,6 +18,8 @@ export type PortfolioEntry = {
   summary: string;
   body: string;
   image_url: string | null;
+  image_credit: string | null;
+  image_source_url: string | null;
   display_order: number;
   is_published: boolean;
   created_at: string;
